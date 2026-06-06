@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Tic Tac Toe</title>
+    <meta name="description" content="A futuristic, neon cyberpunk Tic Tac Toe experience.">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Background Effects -->
+    <div class="bg-grid"></div>
+    <div class="bg-glow bg-glow-blue"></div>
+    <div class="bg-glow bg-glow-pink"></div>
+    <div id="particles-container"></div>
+
+    <div id="app" class="container">
+
+        <!-- Main Menu -->
+        <div id="main-menu" class="screen active">
+            <div class="title-container">
+                <h1 class="neon-title">TIC <span class="neon-pink">TAC</span> TOE</h1>
+                <p class="subtitle">NEON SYNDICATE EDITION</p>
+            </div>
+
+            <div class="menu-card glass-panel">
+                <div class="menu-section">
+                    <h2>Select Game Mode</h2>
+                    <button class="cyber-btn" data-mode="pvp">
+                        <span class="btn-content">Player vs Player</span>
+                        <span class="btn-glitch"></span>
+                    </button>
+                    <button class="cyber-btn" data-mode="pve" data-difficulty="medium" id="pvc-btn">
+                        <span class="btn-content">Player vs Computer</span>
+                        <span class="btn-glitch"></span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="settings-bar">
+                <button id="toggle-sound-menu" class="icon-btn sound-toggle" aria-label="Toggle Sound">
+                    <span class="sound-icon">🔊</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="screen">
+            <header class="game-header">
+                <button id="back-btn" class="icon-btn" aria-label="Back to Menu">
+                    ⬅ MENU
+                </button>
+
+                <div class="scores-container glass-panel">
+                    <div class="score-badge player-x active-player-badge">
+                        <span class="label">P1 (X)</span>
+                        <span id="score-x" class="score">0</span>
+                    </div>
+                    <div class="score-divider">:</div>
+                    <div class="score-badge player-o">
+                        <span class="label" id="p2-label">P2 (O)</span>
+                        <span id="score-o" class="score">0</span>
+                    </div>
+                </div>
+
+                <button id="toggle-sound-game" class="icon-btn sound-toggle" aria-label="Toggle Sound">
+                    <span class="sound-icon">🔊</span>
+                </button>
+            </header>
+
+            <div class="status-board glass-panel">
+                <h2 id="status-text" class="neon-text-small">Player X's Turn</h2>
+            </div>
+
+            <div class="board-wrapper">
+                <div id="board" class="board">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+                <!-- SVG for winning line -->
+                <svg class="winning-line-svg" id="winning-line-svg">
+                    <line id="winning-line" x1="0" y1="0" x2="0" y2="0" />
+                </svg>
+            </div>
+
+            <div class="game-controls">
+                <button id="restart-btn" class="cyber-btn small">
+                    <span class="btn-content">Restart</span>
+                </button>
+                <button id="reset-score-btn" class="cyber-btn small danger">
+                    <span class="btn-content">Reset Score</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Result Modal -->
+        <div id="result-modal" class="modal">
+            <div class="modal-content glass-panel-glow">
+                <h2 id="result-title" class="neon-title-large">Winner!</h2>
+                <p id="result-message" class="neon-text-small">Player X</p>
+                <div class="modal-actions">
+                    <button id="play-again-btn" class="cyber-btn">
+                        <span class="btn-content">Play Again</span>
+                    </button>
+                    <button id="menu-btn" class="cyber-btn secondary">
+                        <span class="btn-content">Main Menu</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
